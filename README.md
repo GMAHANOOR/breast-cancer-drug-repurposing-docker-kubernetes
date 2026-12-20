@@ -16,6 +16,26 @@ A breast-cancer drug-repurposing web application, containerised with Docker, Doc
 
 ![End-to-end workflow](assets/workflow.svg)
 
+```text
+Matched Normal / Tumor gene-expression files
+        ↓
+File validation and gene-symbol checks
+        ↓
+Differential-expression (DEG) analysis — volcano plot and DEG table
+        ↓
+Up-regulated and down-regulated gene sets
+        ↓
+L2S2 reversing-drug lookup
+        ↓
+Evidence collection — ChEMBL · STRING · Open Targets · PubChem · PRISM
+        ↓
+Evidence / integrated scoring of candidate drugs
+        ↓
+Ranked candidate drugs, supporting graphs and downloadable results
+```
+
+Real datasets and APIs only, with no demo or fake data. ML/DL graphs are produced only where real labelled data are available, and any component that cannot run is shown as missing with the reason instead of a placeholder result.
+
 ## Architecture
 
 ![Deployment architecture](assets/architecture.svg)
@@ -57,23 +77,6 @@ If an API, dataset download or module does not work, the user can provide data t
 ### Known limitation
 
 Hetionet AI link prediction may show **NOT AVAILABLE** if the Hetionet edges file download is invalid/missing. Upload valid Hetionet nodes + edges through Alternative options to enable it. This does not affect the Docker/Kubernetes deployment.
-
-## How the App Works
-
-The app is a Gradio web interface (`app/app.py`, also available as the shareable notebook `app/notebook/Breast_Cancer_Drug_Repurposing_v5_2_GUI.ipynb`). It runs on port **7860**. Step by step:
-
-1. **Upload your data.** On the first screen, upload a matched pair of gene-expression files under **My own Normal / Tumor files** — one Normal file and one Tumor file from the same dataset (for example the matched GSE25066-Normal + GSE25066-Tumor pair). Do not mix files from different datasets, and use gene symbols, not probe IDs.
-2. **Add alternative data first (optional, before running).** If an API or download cannot connect, scroll to **Alternative options** on the same screen and add backup data — for example an L2S2 reverse-drugs TSV file, and/or Hetionet nodes + edges files — by upload, local path or direct URL. Then press **Apply alternatives & retry**. This must be done **before** pressing Run analysis, because Run analysis moves you to the next step. Alternatives are optional backups; you do not need all of them.
-3. **Run analysis.** Press **Run analysis**. The app validates the files, computes differentially expressed genes (DEGs) between Normal and Tumor, and shows the volcano plot and DEG table (downloadable as `deg_results.csv`). A loading/progress bar shows the current step, percentage and elapsed time, so you can see how much is done.
-4. **Analyse the drug.** On the next screen, press **Analyse the drug**. The app queries real sources — including the L2S2 API for drugs that reverse the up/down DEG pattern, plus evidence sources such as ChEMBL, STRING, Open Targets, PubChem and PRISM where available — and combines them into an evidence / integrated score for each candidate drug. This step calls several APIs per drug, so it can take a few minutes; watch the progress bar.
-5. **Read the outputs.** You get reversing-drug candidates with their evidence and integrated scores, supporting graphs, and downloadable result files. ML/DL model graphs are produced **only if** real labelled data are provided. Any component that cannot run is shown as missing / NOT AVAILABLE **with the reason** — never as a placeholder or fake result. No demo, simulation or invented data are used anywhere in the app.
-6. **If something fails, use the alternative route.** Upload the file, give a local path, or paste a direct URL in **Alternative options**, press **Apply alternatives & retry**, then run again. For example, Hetionet AI link prediction shows NOT AVAILABLE if the Hetionet edges download is invalid; uploading valid Hetionet nodes + edges through Alternative options enables it.
-
-### What the app uses
-
-- **Datasets / APIs (real data only):** TCGA-BRCA, METABRIC, PRISM, STRING and L2S2, with ChEMBL, Open Targets and PubChem evidence lookups.
-- **Analysis:** differential-expression analysis (DEG), reversing-drug lookup, evidence/integrated scoring, and ML/DL graphs where labelled data are provided.
-- **Interface:** Gradio, with a loading/progress bar in the safe v5.2 notebook.
 
 ## 1. Environment
 

@@ -12,30 +12,6 @@ A breast-cancer drug-repurposing web application, containerised with Docker, Doc
 
 > **Research and learning only.** Drug-repurposing results are hypotheses for further study, not medical advice or treatment recommendations.
 
-## Workflow
-
-![End-to-end workflow](assets/workflow.svg)
-
-```text
-Matched Normal / Tumor gene-expression files
-        ↓
-File validation and gene-symbol checks
-        ↓
-Differential-expression (DEG) analysis — volcano plot and DEG table
-        ↓
-Up-regulated and down-regulated gene sets
-        ↓
-L2S2 reversing-drug lookup
-        ↓
-Evidence collection — ChEMBL · STRING · Open Targets · PubChem · PRISM
-        ↓
-Evidence / integrated scoring of candidate drugs
-        ↓
-Ranked candidate drugs, supporting graphs and downloadable results
-```
-
-Real datasets and APIs only, with no demo or fake data. ML/DL graphs are produced only where real labelled data are available, and any component that cannot run is shown as missing with the reason instead of a placeholder result.
-
 ## Architecture
 
 ![Deployment architecture](assets/architecture.svg)

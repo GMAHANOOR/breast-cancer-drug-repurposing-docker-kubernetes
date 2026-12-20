@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.git/
+docs/
+assets/
+kubernetes/
+app/notebook/
+*.docx
+*.md
+LICENSE
